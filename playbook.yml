@@ -1,0 +1,16 @@
+- hosts: localhost
+  become: yes
+  tasks:
+
+    - name: Installer Node
+      apt:
+        name: nodejs
+        state: present
+
+    - name: Installer dépendances
+      command: npm install
+      args:
+        chdir: /app/juice-shop
+
+    - name: Lancer application
+      shell: nohup npm start &
